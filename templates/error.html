@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Not Found — {{ fsp["site_title"] }}</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body>
+  <header>
+    <a href='{{ link_to("/") }}'><strong>{{ fsp["site_title"] }}</strong></a>
+    <nav aria-label="Main">
+      <a href='{{ link_to("/") }}'>about</a>
+      <a href='{{ link_to("/looking-down") }}'>looking down</a>
+      <a href='{{ link_to("/portfolio") }}'>portfolio</a>
+      <a href='{{ link_to("/contact") }}'>contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Page not found</h1>
+    <p>Nothing here yet—head back to <a href='{{ link_to("/") }}'>about</a>.</p>
+  </main>
+
+  <footer>
+    <span>{{ scripts.footer_credit() }}</span>
+  </footer>
+</body>
+</html>

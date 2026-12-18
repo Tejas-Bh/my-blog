@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ md_metadata["title"][0] }} - {{ fsp["site_title"] }}</title>
+  <meta name="description" content="{{ fsp["site_title"] }}">
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body>
+  <header>
+    <a href='{{ link_to("/") }}'><strong>{{ fsp["site_title"] }}</strong></a>
+    <nav aria-label="Main">
+      <a href='{{ link_to("/") }}'>about</a>
+      <a href='{{ link_to("/looking-down") }}'>looking down</a>
+      <a href='{{ link_to("/portfolio") }}'>portfolio</a>
+      <a href='{{ link_to("/contact") }}'>contact</a>
+    </nav>
+  </header>
+
+  <main>
+    {{ body }}
+  </main>
+
+  <footer>
+    <span>{{ scripts.footer_credit() }}</span>
+    <button id="theme-toggle" type="button" aria-label="Toggle color theme">day / night</button>
+  </footer>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const saved = localStorage.getItem('theme');
+      if (saved) root.dataset.theme = saved;
+
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isDark = root.dataset.theme === 'dark' ||
+          (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+        const next = isDark ? 'light' : 'dark';
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>
