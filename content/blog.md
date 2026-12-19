@@ -1,8 +1,8 @@
 ---
-title: Looking Down
+title: Blog
 ---
 
-# Looking Down
+# Blog
 
 Here, I write about things I find interesting.
 
