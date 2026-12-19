@@ -18,7 +18,7 @@ def _parse_frontmatter(text: str) -> dict[str, str]:
     return meta
 
 
-def blog_posts(exclude=("index", "looking-down", "portfolio", "contact")) -> str:
+def blog_posts(exclude=("index", "blog", "portfolio", "contact")) -> str:
     content_dir = Path("content")
     if not content_dir.exists():
         return ""
